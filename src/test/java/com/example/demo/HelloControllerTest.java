@@ -19,7 +19,7 @@ class HelloControllerTest {
 
     @Test
     void homeEndpointReturnsMessage() throws Exception {
-        mockMvc.perform(get("/"))
+        mockMvc.perform(get("/api/"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("Hello from Java + Docker + GitHub Actions!"))
                 .andExpect(jsonPath("$.status").value("running"));
@@ -27,14 +27,14 @@ class HelloControllerTest {
 
     @Test
     void helloEndpointWithName() throws Exception {
-        mockMvc.perform(get("/hello").param("name", "Marshall"))
+        mockMvc.perform(get("/api/hello").param("name", "Marshall"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.greeting").value("Hello, Marshall!"));
     }
 
     @Test
     void healthEndpoint() throws Exception {
-        mockMvc.perform(get("/health"))
+        mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("UP"));
     }
