@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-docker-gha-practice
+  labels:
+    app: java-docker-gha-practice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: java-docker-gha-practice
+  template:
+    metadata:
+      labels:
+        app: java-docker-gha-practice
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/marshall-s-pillai/java-docker-gha-practice:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "prod"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: java-docker-gha-practice
+  labels:
+    app: java-docker-gha-practice
+spec:
+  type: ClusterIP
+  selector:
+    app: java-docker-gha-practice
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+      name: http
