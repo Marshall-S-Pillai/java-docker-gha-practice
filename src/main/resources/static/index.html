@@ -293,9 +293,9 @@
     <div class="card">
       <div class="card-title">Available Endpoints</div>
       <div class="endpoints">
-        <span class="endpoint">GET /</span>
-        <span class="endpoint">GET /hello</span>
-        <span class="endpoint">GET /health</span>
+        <span class="endpoint">GET /api/</span>
+        <span class="endpoint">GET /api/hello</span>
+        <span class="endpoint">GET /api/health</span>
         <span class="endpoint">GET /actuator/health</span>
       </div>
     </div>
@@ -309,7 +309,7 @@
   <script>
     async function loadHome() {
       try {
-        const res = await fetch('/');
+        const res = await fetch('/api/');
         const data = await res.json();
         document.getElementById('homeMessage').textContent = data.message;
         document.getElementById('timestamp').textContent = 'Last updated: ' + new Date(data.timestamp).toLocaleString();
@@ -320,7 +320,7 @@
 
     async function checkHealth() {
       try {
-        const res = await fetch('/health');
+        const res = await fetch('/api/health');
         const data = await res.json();
         const el = document.getElementById('healthStatus');
         el.textContent = data.status;
@@ -339,7 +339,7 @@
       btn.textContent = 'Loading...';
 
       try {
-        const res = await fetch('/hello?name=' + encodeURIComponent(name));
+        const res = await fetch('/api/hello?name=' + encodeURIComponent(name));
         const data = await res.json();
         result.textContent = data.greeting + '  —  ' + data.from;
         result.classList.add('show');
